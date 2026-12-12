@@ -18,15 +18,11 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
-
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew || true
+    - name: Download Gradle wrapper
+      run: gradle wrapper --gradle-version 8.5
 
     - name: Build Debug APK
-      run: |
-        /data/home/gradle-8.5/bin/gradle assembleDebug
+      run: ./gradlew assembleDebug
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
